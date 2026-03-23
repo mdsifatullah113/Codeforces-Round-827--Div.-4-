@@ -75,34 +75,35 @@ For Division 2: 1600≤rating≤1899
 For Division 3: 1400≤rating≤1599
 For Division 4: rating≤1399
 */
-bool solve1(ll n, ll a, ll b)
+ll solve1(ll n, ll a, ll b)
 {
-
-    if (n + a == b)
+    ll c, k;
+    c = a;
+    k = b;
+    sort(all(v));
+    if (v[0] > c)
     {
-        return true;
+        return c;
     }
-    else if (n + b == a)
+    for (ll i = 0; i < n; i++)
     {
-        return true;
+        if (c < (v[i] + k) && c >= v[i])
+        {
+            k = (v[i] + k) - c;
+            c += c;
+        }
+        else if (c >= (v[i] + k))
+        {
+            c += (v[i] + k);
+            k = 0;
+        }
     }
-    else if (a + b == n)
-    {
-        return true;
-    }
-    return false;
+    return c;
 }
-void print(bool n)
+void print(ll n)
 {
-    if (n)
-    {
-        cout << "YES";
-    }
-    else
-    {
-        cout << "NO";
-    }
-    // cout << n;
+    cout << n;
+
     cout << endl;
 }
 
@@ -117,11 +118,14 @@ int main()
         ll m, n, a, b, c, c1 = 0, c2 = 0;
 
         cin >> n >> a >> b;
-        //  v.resize(n);
-
+        v.resize(n);
+        for (auto &u : v)
+        {
+            cin >> u;
+        }
         print(solve1(n, a, b));
         // cout << endl;
-        // v.clear();
+        v.clear();
     }
 
     return 0;
